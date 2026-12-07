@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: '${FEEDBACKHUB_JDBC_URL:jdbc:mysql://127.0.0.1:3307/feedbackhub?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}'
+    username: '${FEEDBACKHUB_DB_USER:feedbackhub}'
+    password: '${FEEDBACKHUB_DB_PASSWORD:}'
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 7MB
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  address: '${FEEDBACKHUB_BIND:127.0.0.1}'
+  port: '${FEEDBACKHUB_PORT:8080}'
+  error:
+    include-message: never
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax

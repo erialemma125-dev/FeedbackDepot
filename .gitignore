@@ -1,0 +1,13 @@
+target/
+.env
+.idea/
+*.iml
+
+# Local configuration, builds and downloaded files
+.env.*
+*.jar
+*.zip
+*.log
+*.dump
+*.bak
+__pycache__/

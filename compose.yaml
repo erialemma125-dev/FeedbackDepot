@@ -1,0 +1,14 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: feedbackhub
+      MYSQL_USER: feedbackhub
+      MYSQL_PASSWORD: ${FEEDBACKHUB_DB_PASSWORD:?Set FEEDBACKHUB_DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - feedbackhub_mysql:/var/lib/mysql
+volumes:
+  feedbackhub_mysql:
