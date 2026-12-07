@@ -4,6 +4,12 @@ FeedbackDepot 帮助独立开发者和小团队集中收集软件反馈。开发
 
 当前版本为 **0.2.3**。以下步骤以 Windows 上直接安装的 MySQL 为例。
 
+## 界面预览
+
+![FeedbackDepot 开发者后台，显示演示项目、反馈列表和 CSV 下载按钮](docs/images/developer-dashboard.png)
+
+画面为 0.2.3 的开发者后台，使用演示数据。
+
 ## 1. 准备环境和源码
 
 | 需要安装 | 用途 |
