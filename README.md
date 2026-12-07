@@ -20,9 +20,10 @@ FeedbackDepot 帮助独立开发者和小团队集中收集软件反馈。开发
 
 在仓库页面点击 **Code → Download ZIP**，解压后打开包含 `pom.xml` 的目录。在文件资源管理器的地址栏输入 `powershell` 并按回车，再运行 `java -version` 和 `mvn -version`，确认这两个命令都在使用 Java 21。
 
-## 2. 配置本机 MySQL
+## 2. 配置 FeedbackDepot 的本机 MySQL
 
-如果这台电脑已经有正常使用的 `feedbackhub` 数据库和项目账号，沿用原来的配置可直接去第 3 步。
+> **数据库连接兼容说明**
+> FeedbackDepot 0.2.3 的启动脚本使用 `feedbackhub` 作为默认 MySQL 数据库名和项目账号名。下面的 SQL 使用这些实际连接名称。已有可用的数据库和账号时，直接去第 3 步。
 
 第一次配置时，先确认 MySQL 正在运行并监听 `3306`。在 PowerShell 用 MySQL 管理员账号登录。安装目录不同时，请按实际路径替换。
 
@@ -49,7 +50,7 @@ mvn package
 Copy-Item .\target\feedbackdepot-0.2.3.jar .\
 ```
 
-双击目录里的 **`Start-FeedbackDepot.cmd`**，按提示输入刚才配置的 MySQL **`feedbackhub`** 账号密码。脚本会检查 Java 和 MySQL 端口，网页优先使用 `8080`，占用时尝试 `8081`。
+双击目录里的 **`Start-FeedbackDepot.cmd`**，按提示输入刚才配置的 **MySQL 项目账号**的密码。脚本会检查 Java 和 MySQL 端口，网页优先使用 `8080`，占用时尝试 `8081`。
 
 看到 **`Started FeedbackDepotApplication`** 后，打开窗口显示的网址，通常是 [http://127.0.0.1:8080](http://127.0.0.1:8080)。运行时保持窗口开着。结束试用时可在窗口按 `Ctrl+C`。
 
@@ -64,8 +65,10 @@ Copy-Item .\target\feedbackdepot-0.2.3.jar .\
 | 看到的提示 | 可以检查什么 |
 |---|---|
 | `UnsupportedClassVersionError` | 在 PowerShell 运行 `java -version`，确认实际调用的是 Java 21 或更高版本。 |
-| MySQL `1045` | 用 `feedbackhub` 数据库账号直接登录 MySQL，核对启动时输入的密码。 |
-| MySQL `1049` | 确认当前 MySQL 实例中已有 `feedbackhub` 数据库。 |
+| MySQL `1045` | 用第 2 步配置的项目账号直接登录 MySQL，核对启动时输入的密码。 |
+| MySQL `1049` | 确认当前 MySQL 实例中已按第 2 步创建项目数据库。 |
 | 8080 和 8081 都被占用 | 在项目目录运行 `.\Start-FeedbackDepot.cmd -Port 8082`，并访问脚本提示的地址。 |
 
-项目数据和上传附件保存在本机 MySQL。若使用仓库自带的 Docker Compose，先设置 `FEEDBACKHUB_DB_PASSWORD` 并运行 `docker compose up -d mysql`，再用 `.\Start-FeedbackDepot.cmd -DbPort 3307` 启动。
+项目数据和上传附件保存在本机 MySQL。
+
+若使用仓库自带的 Docker Compose，先设置 Compose 文件要求的密码变量 `FEEDBACKHUB_DB_PASSWORD`，再运行 `docker compose up -d mysql`，最后用 `.\Start-FeedbackDepot.cmd -DbPort 3307` 启动。
