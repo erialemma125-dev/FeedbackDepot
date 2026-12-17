@@ -2,13 +2,23 @@
 
 FeedbackDepot 帮助独立开发者和小团队集中收集软件反馈。软件用户无需注册即可提交文字、截图或日志。开发者可按软件版本筛选反馈、将重复故障归入问题组、回看原始证据并复制排查说明。
 
-当前版本为 **0.3.0**。以下步骤以 Windows 上直接安装的 MySQL 为例。 [0.3.0 更新说明](docs/RELEASE_NOTES_0.3.0.md)
+当前版本为 **0.3.0**。以下步骤以 Windows 上直接安装的 MySQL 为例。 [下载 Windows 启动包](https://github.com/erialemma125-dev/FeedbackDepot/releases/tag/v0.3.0) · [0.3.0 更新说明](docs/RELEASE_NOTES_0.3.0.md)
 
 ## 界面预览
 
-![FeedbackDepot 开发者后台，显示演示项目、反馈列表和 CSV 下载按钮](docs/images/developer-dashboard.png)
+### 开发者反馈收件箱
 
-画面记录了 0.2.3 的演示项目。0.3.0 更新了公开提交页和开发者后台，新增版本筛选、反馈详情抽屉、附件预览和问题组。
+按软件版本筛选反馈，在同一页查看相关问题组和涉及版本。
+
+![FeedbackDepot 0.3.0 反馈收件箱，按 1.8.2 筛选，右侧显示 PNG 导出问题组](docs/images/developer-dashboard-0.3.0.png)
+
+### 用户提交页
+
+用户通过分享链接打开表单，可以提交说明、截图或日志。
+
+![FeedbackDepot 0.3.0 公开提交页，显示预填版本和附件拖放区](docs/images/public-feedback-0.3.0.png)
+
+截图来自实际运行的 0.3.0，使用演示数据。
 
 ## 1. 准备运行环境
 
